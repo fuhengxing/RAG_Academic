@@ -1,0 +1,100 @@
+{
+  "name": "sample-traffic-congestion",
+  "scope": { "type": "DOCUMENT", "documentId": 16 },
+  "cases": [
+    {
+      "id": "q01",
+      "question": "隐马尔可夫模型如何用于交通拥堵时间预测？",
+      "expected": { "keywords": ["隐马尔可夫模型", "拥堵时间"] }
+    },
+    {
+      "id": "q02",
+      "question": "影响道路拥堵时间的主要因素有哪些？",
+      "expected": { "keywords": ["气温", "能见度"] }
+    },
+    {
+      "id": "q03",
+      "question": "天气温度与车辆行程时间有什么关系？",
+      "expected": { "keywords": ["气温", "行程时间"] }
+    },
+    {
+      "id": "q04",
+      "question": "交通事故对拥堵时间有什么影响？",
+      "expected": { "keywords": ["交通事故", "正相关"] }
+    },
+    {
+      "id": "q05",
+      "question": "哪些时间段最容易发生拥堵？",
+      "expected": { "keywords": ["早晚高峰"] }
+    },
+    {
+      "id": "q06",
+      "question": "隐马尔可夫链在预测和路线选择上有什么优势？",
+      "expected": { "keywords": ["最优路线", "隐马尔可夫链"] }
+    },
+    {
+      "id": "q07",
+      "question": "隐马尔可夫模型的学习问题是什么？",
+      "expected": { "keywords": ["观测序列", "取得最大值"] }
+    },
+    {
+      "id": "q08",
+      "question": "论文用哪些算法估计模型参数？",
+      "expected": { "keywords": ["前向-后向算法", "韦尔奇算法"] }
+    },
+    {
+      "id": "q09",
+      "question": "为什么传统韦尔奇算法预测结果不稳定？",
+      "expected": { "keywords": ["忽高忽低", "前一时刻"] }
+    },
+    {
+      "id": "q10",
+      "question": "改进型韦尔奇算法是如何改进传统算法的？",
+      "expected": { "keywords": ["改进型韦尔奇算法", "前 n 个时刻"] }
+    },
+    {
+      "id": "q11",
+      "question": "改进型韦尔奇算法的状态转移概率公式是什么？",
+      "expected": { "keywords": ["εxij"] }
+    },
+    {
+      "id": "q12",
+      "question": "改进型韦尔奇算法的预测误差是多少？",
+      "expected": { "keywords": ["平均误差比率", "5%"] }
+    },
+    {
+      "id": "q13",
+      "question": "实验如何验证预测效果？",
+      "expected": { "keywords": ["取样周期"] }
+    },
+    {
+      "id": "q14",
+      "question": "不同实验周期的预测准确率有什么规律？",
+      "expected": { "keywords": ["实验周期", "准确率"] }
+    },
+    {
+      "id": "q15",
+      "question": "它的原理是什么？",
+      "history": [
+        { "role": "user", "content": "隐马尔可夫模型如何用于交通拥堵时间预测？" },
+        { "role": "assistant", "content": "根据检索内容，本文建立隐马尔可夫模型对道路拥堵时间进行预测，并分析最优出行路线。" }
+      ],
+      "expected": { "keywords": ["观测序列", "取得最大值"] }
+    },
+    {
+      "id": "q16",
+      "question": "表4 展示了哪些时段的行程时间关系？",
+      "expected": { "keywords": ["表 4"] }
+    },
+    {
+      "id": "q17",
+      "question": "本文用什么模型解决拥堵时间预测问题？",
+      "expected": { "keywords": ["隐马尔可夫模型", "道路拥堵时间"] }
+    },
+    {
+      "id": "q18",
+      "question": "高峰期样本量不足对模型训练有什么影响？",
+      "expected": { "keywords": ["高峰期样本量"] }
+    }
+  ]
+}

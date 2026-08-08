@@ -1,0 +1,117 @@
+spring:
+  application:
+    name: ragadb
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3s
+
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 40MB
+
+  ai:
+    openai:
+      # 全局默认指向 xiaoai.plus（embedding 用，DeepSeek 官方无 embedding 接口）
+      base-url: ${OPENAI_BASE_URL:https://xiaoai.plus}
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        # 聊天走 DeepSeek 官方 API
+        base-url: https://api.deepseek.com
+        api-key: ${DEEPSEEK_API_KEY:}
+        options:
+          model: deepseek-v4-flash
+      embedding:
+        options:
+          model: text-embedding-3-large
+    vectorstore:
+      chroma:
+        client:
+          host: http://localhost
+          port: 8000
+        collection-name: ragadb_papers
+        initialize-schema: true
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ragadb?serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+
+jwt:
+  # 生产环境务必通过环境变量覆盖（至少32字节）
+  secret: ${JWT_SECRET:ragadb-dev-secret-change-me-0123456789abcdef0123456789abcdef}
+  access-ttl: 30m
+  refresh-ttl: 14d
+
+file:
+  upload-dir: uploads
+
+# RAG 检索链路：查询改写 + BM25/向量混合检索 + 重排
+# 总开关 enabled=false 时，问答完全走旧的纯向量检索路径（用于 A/B 对比）
+app:
+  rag:
+    enabled: true
+    eval:
+      enabled: true
+      dataset-path: rag-eval/golden-set.json
+      recall-k: 6
+    rewrite:
+      enabled: true
+      base-url: http://localhost:11434
+      model: qwen2.5-instruct:latest
+      timeout: 5s
+      max-history-rounds: 3
+      cache-ttl: 30m
+    bm25:
+      enabled: true
+      k1: 1.5
+      b: 0.75
+      top-k: 15
+      index-ttl: 1h
+    vector:
+      top-k: 15
+      threshold: 0.2
+    fusion:
+      k: 60
+      top-k: 10
+    cascade:
+      enabled: true
+      # RRF top1 分数阈值：单列表独有 ≤0.0164，双路（BM25+向量）都进前3的共识 ≥0.0317
+      rrf-score-threshold: 0.032
+    cache:
+      enabled: true
+      collection-name: ragadb_qa_cache
+      # 语义命中相似度阈值：text-embedding-3-large 同义改写 0.76-0.81、不同问题 <0.62，0.75 安全分隔
+      similarity-threshold: 0.75
+      redis-ttl: 24h
+    rerank:
+      enabled: true
+      base-url: http://127.0.0.1:8081
+      model: qwen3-reranker
+      top-n: 6
+      # CPU 推理 10 个候选需要十几秒，超时需大于推理耗时
+      timeout: 60s
+      max-doc-chars: 1000
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    com.ai.ragadb.mapper: debug
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ai.ragadb.domain.po
+  configuration:
+    map-underscore-to-camel-case: true
+
+# Prometheus 指标端点：本地开发直接暴露，生产环境建议内网访问或关闭
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

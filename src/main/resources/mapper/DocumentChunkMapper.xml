@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.DocumentChunkMapper">
+
+    <insert id="batchInsert">
+        INSERT INTO document_chunk (user_id, knowledge_base_id, document_id, chunk_index, page_number,
+                                    section_path, original_content, content, enabled, status)
+        VALUES
+        <foreach collection="chunks" item="item" separator=",">
+            (
+                #{item.userId},
+                #{item.knowledgeBaseId},
+                #{item.documentId},
+                #{item.chunkIndex},
+                #{item.pageNumber},
+                #{item.sectionPath},
+                #{item.originalContent},
+                #{item.content},
+                #{item.enabled},
+                #{item.status}
+            )
+        </foreach>
+    </insert>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="chunk.id">
+        INSERT INTO document_chunk (user_id, knowledge_base_id, document_id, chunk_index, page_number,
+                                    section_path, original_content, content, enabled, status)
+        VALUES (
+                   #{chunk.userId},
+                   #{chunk.knowledgeBaseId},
+                   #{chunk.documentId},
+                   #{chunk.chunkIndex},
+                   #{chunk.pageNumber},
+                   #{chunk.sectionPath},
+                   #{chunk.originalContent},
+                   #{chunk.content},
+                   #{chunk.enabled},
+                   #{chunk.status}
+               )
+    </insert>
+
+    <sql id="baseColumns">
+        id,
+        user_id AS userId,
+        knowledge_base_id AS knowledgeBaseId,
+        document_id AS documentId,
+        chunk_index AS chunkIndex,
+        page_number AS pageNumber,
+        section_path AS sectionPath,
+        original_content AS originalContent,
+        content,
+        metadata_json AS metadataJson,
+        enabled,
+        status,
+        vector_doc_id AS vectorDocId,
+        created_time AS createdTime,
+        updated_time AS updatedTime
+    </sql>
+
+    <select id="selectByDocumentId" resultType="com.ai.ragadb.domain.po.DocumentChunk">
+        SELECT <include refid="baseColumns"/>
+        FROM document_chunk
+        WHERE document_id = #{documentId}
+        ORDER BY chunk_index ASC
+    </select>
+
+    <select id="selectEnabledByDocumentId" resultType="com.ai.ragadb.domain.po.DocumentChunk">
+        SELECT <include refid="baseColumns"/>
+        FROM document_chunk
+        WHERE document_id = #{documentId}
+          AND enabled = 1
+        ORDER BY chunk_index ASC
+    </select>
+
+    <select id="selectEnabledByKnowledgeBaseId" resultType="com.ai.ragadb.rag.model.Bm25DocChunk">
+        SELECT c.id AS chunkId,
+               c.document_id AS documentId,
+               d.pdf_id AS pdfId,
+               d.original_name AS documentName,
+               c.page_number AS pageNumber,
+               c.section_path AS sectionPath,
+               c.content
+        FROM document_chunk c
+                 INNER JOIN document d ON c.document_id = d.id
+        WHERE c.knowledge_base_id = #{knowledgeBaseId}
+          AND c.enabled = 1
+          AND d.status = 'READY'
+        ORDER BY c.document_id ASC, c.chunk_index ASC
+    </select>
+
+    <select id="selectById" resultType="com.ai.ragadb.domain.po.DocumentChunk">
+        SELECT <include refid="baseColumns"/>
+        FROM document_chunk
+        WHERE id = #{id}
+    </select>
+
+    <select id="countByDocumentId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM document_chunk
+        WHERE document_id = #{documentId}
+    </select>
+
+    <update id="updateContentAndEnabled">
+        UPDATE document_chunk
+        SET content       = #{content},
+            enabled       = #{enabled},
+            status        = #{status},
+            page_number   = #{pageNumber},
+            section_path  = #{sectionPath},
+            metadata_json = #{metadataJson},
+            updated_time  = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatusByDocumentId">
+        UPDATE document_chunk
+        SET status       = #{status},
+            updated_time = NOW()
+        WHERE document_id = #{documentId}
+    </update>
+
+    <update id="updateIndexed">
+        UPDATE document_chunk
+        SET vector_doc_id = #{vectorDocId},
+            status        = 'INDEXED',
+            updated_time  = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="clearVectorDocIdForDisabled">
+        UPDATE document_chunk
+        SET vector_doc_id = NULL,
+            updated_time  = NOW()
+        WHERE document_id = #{documentId}
+          AND enabled = 0
+    </update>
+
+    <update id="increaseChunkIndexFrom">
+        UPDATE document_chunk
+        SET chunk_index  = chunk_index + 1,
+            updated_time = NOW()
+        WHERE document_id = #{documentId}
+          AND chunk_index >= #{fromIndex}
+    </update>
+
+    <delete id="deleteByDocumentId">
+        DELETE FROM document_chunk
+        WHERE document_id = #{documentId}
+    </delete>
+
+    <delete id="deleteById">
+        DELETE FROM document_chunk
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.RagEvalRunMapper">
+
+    <insert id="insert" parameterType="com.ai.ragadb.domain.po.RagEvalRun">
+        INSERT INTO rag_eval_run (dataset_name, config_key, question_count, recall_at_k, mrr, precision_at_k,
+                                  avg_faithfulness, avg_relevance, total_latency_ms, detail_json)
+        VALUES (#{run.datasetName}, #{run.configKey}, #{run.questionCount}, #{run.recallAtK}, #{run.mrr},
+                #{run.precisionAtK}, #{run.avgFaithfulness}, #{run.avgRelevance}, #{run.totalLatencyMs},
+                #{run.detailJson})
+    </insert>
+
+</mapper>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.MessageMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="msg.id">
+        INSERT INTO message (user_id, conversation_id, role, content, sources_json)
+        VALUES (#{msg.userId}, #{msg.conversationId}, #{msg.role}, #{msg.content}, #{msg.sourcesJson})
+    </insert>
+
+    <sql id="baseColumns">
+        id,
+        user_id AS userId,
+        conversation_id AS conversationId,
+        role,
+        content,
+        sources_json AS sourcesJson,
+        created_time AS createdTime
+    </sql>
+
+    <select id="selectByConversationId" resultType="com.ai.ragadb.domain.po.Message">
+        SELECT <include refid="baseColumns"/>
+        FROM message
+        WHERE conversation_id = #{conversationId}
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectRecentByConversationId" resultType="com.ai.ragadb.domain.po.Message">
+        SELECT <include refid="baseColumns"/>
+        FROM message
+        WHERE conversation_id = #{conversationId}
+        ORDER BY id DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectIdsByConversationIds" resultType="java.lang.Long">
+        SELECT id
+        FROM message
+        WHERE conversation_id IN
+        <foreach collection="conversationIds" item="cid" open="(" separator="," close=")">
+            #{cid}
+        </foreach>
+    </select>
+
+    <delete id="deleteByConversationIds">
+        DELETE FROM message
+        WHERE conversation_id IN
+        <foreach collection="conversationIds" item="cid" open="(" separator="," close=")">
+            #{cid}
+        </foreach>
+    </delete>
+
+    <delete id="deleteById">
+        DELETE FROM message
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

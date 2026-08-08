@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.MessageCitationMapper">
+
+    <insert id="batchInsert">
+        INSERT INTO message_citation (user_id, message_id, document_id, chunk_id, citation_index,
+                                      document_name, page_number, section_path, snippet)
+        VALUES
+        <foreach collection="citations" item="item" separator=",">
+            (
+                #{item.userId},
+                #{item.messageId},
+                #{item.documentId},
+                #{item.chunkId},
+                #{item.citationIndex},
+                #{item.documentName},
+                #{item.pageNumber},
+                #{item.sectionPath},
+                #{item.snippet}
+            )
+        </foreach>
+    </insert>
+
+    <select id="selectByMessageIds" resultType="com.ai.ragadb.domain.po.MessageCitation">
+        SELECT id,
+               user_id AS userId,
+               message_id AS messageId,
+               document_id AS documentId,
+               chunk_id AS chunkId,
+               citation_index AS citationIndex,
+               document_name AS documentName,
+               page_number AS pageNumber,
+               section_path AS sectionPath,
+               snippet,
+               created_time AS createdTime
+        FROM message_citation
+        WHERE message_id IN
+        <foreach collection="messageIds" item="mid" open="(" separator="," close=")">
+            #{mid}
+        </foreach>
+        ORDER BY citation_index ASC
+    </select>
+
+    <delete id="deleteByMessageIds">
+        DELETE FROM message_citation
+        WHERE message_id IN
+        <foreach collection="messageIds" item="mid" open="(" separator="," close=")">
+            #{mid}
+        </foreach>
+    </delete>
+
+</mapper>

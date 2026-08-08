@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.KnowledgeBaseMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="kb.id">
+        INSERT INTO knowledge_base (user_id, name, description)
+        VALUES (#{kb.userId}, #{kb.name}, #{kb.description})
+    </insert>
+
+    <select id="selectById" resultType="com.ai.ragadb.domain.po.KnowledgeBase">
+        SELECT id,
+               user_id AS userId,
+               name,
+               description,
+               created_time AS createdTime,
+               updated_time AS updatedTime
+        FROM knowledge_base
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultType="com.ai.ragadb.domain.po.KnowledgeBase">
+        SELECT id,
+               user_id AS userId,
+               name,
+               description,
+               created_time AS createdTime,
+               updated_time AS updatedTime
+        FROM knowledge_base
+        WHERE user_id = #{userId}
+        ORDER BY created_time DESC
+    </select>
+
+    <update id="update">
+        UPDATE knowledge_base
+        <set>
+            <if test="kb.name != null">name = #{kb.name},</if>
+            <if test="kb.description != null">description = #{kb.description},</if>
+        </set>
+        WHERE id = #{kb.id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM knowledge_base
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

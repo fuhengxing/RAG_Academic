@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.DocumentMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="doc.id">
+        INSERT INTO document (user_id, knowledge_base_id, pdf_id, original_name, storage_path, status, chunk_count)
+        VALUES (#{doc.userId}, #{doc.knowledgeBaseId}, #{doc.pdfId}, #{doc.originalName},
+                #{doc.storagePath}, #{doc.status}, #{doc.chunkCount})
+    </insert>
+
+    <sql id="baseColumns">
+        id,
+        user_id AS userId,
+        knowledge_base_id AS knowledgeBaseId,
+        pdf_id AS pdfId,
+        original_name AS originalName,
+        storage_path AS storagePath,
+        md_path AS mdPath,
+        status,
+        chunk_count AS chunkCount,
+        error_message AS errorMessage,
+        title,
+        authors,
+        abstract_content AS abstractContent,
+        keywords,
+        journal,
+        publication_year AS publicationYear,
+        tags,
+        metadata_source AS metadataSource,
+        indexed_time AS indexedTime,
+        created_time AS createdTime,
+        updated_time AS updatedTime
+    </sql>
+
+    <select id="selectById" resultType="com.ai.ragadb.domain.po.Document">
+        SELECT <include refid="baseColumns"/>
+        FROM document
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByPdfId" resultType="com.ai.ragadb.domain.po.Document">
+        SELECT <include refid="baseColumns"/>
+        FROM document
+        WHERE pdf_id = #{pdfId}
+    </select>
+
+    <select id="selectByPdfIds" resultType="com.ai.ragadb.domain.po.Document">
+        SELECT <include refid="baseColumns"/>
+        FROM document
+        WHERE pdf_id IN
+        <foreach collection="pdfIds" item="pdfId" open="(" separator="," close=")">
+            #{pdfId}
+        </foreach>
+    </select>
+
+    <select id="selectPage" resultType="com.ai.ragadb.domain.po.Document">
+        SELECT <include refid="baseColumns"/>
+        FROM document
+        WHERE user_id = #{userId}
+          AND knowledge_base_id = #{knowledgeBaseId}
+        <if test="query.keyword != null and query.keyword != ''">
+            AND (title LIKE CONCAT('%', #{query.keyword}, '%')
+                 OR original_name LIKE CONCAT('%', #{query.keyword}, '%'))
+        </if>
+        <if test="query.status != null and query.status != ''">
+            AND status = #{query.status}
+        </if>
+        ORDER BY created_time DESC
+        LIMIT #{query.size} OFFSET #{offset}
+    </select>
+
+    <select id="countPage" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM document
+        WHERE user_id = #{userId}
+          AND knowledge_base_id = #{knowledgeBaseId}
+        <if test="query.keyword != null and query.keyword != ''">
+            AND (title LIKE CONCAT('%', #{query.keyword}, '%')
+                 OR original_name LIKE CONCAT('%', #{query.keyword}, '%'))
+        </if>
+        <if test="query.status != null and query.status != ''">
+            AND status = #{query.status}
+        </if>
+    </select>
+
+    <select id="selectByKbId" resultType="com.ai.ragadb.domain.po.Document">
+        SELECT <include refid="baseColumns"/>
+        FROM document
+        WHERE user_id = #{userId}
+          AND knowledge_base_id = #{knowledgeBaseId}
+        ORDER BY created_time DESC
+    </select>
+
+    <select id="countByKbId" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM document
+        WHERE knowledge_base_id = #{knowledgeBaseId}
+    </select>
+
+    <select id="selectIdsByKbId" resultType="java.lang.Long">
+        SELECT id
+        FROM document
+        WHERE knowledge_base_id = #{knowledgeBaseId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE document
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="errorMessage != null">error_message = #{errorMessage},</if>
+        </set>
+        WHERE pdf_id = #{pdfId}
+    </update>
+
+    <update id="updateChunkCount">
+        UPDATE document
+        SET chunk_count = #{chunkCount}
+        WHERE pdf_id = #{pdfId}
+    </update>
+
+    <update id="updateMdPath">
+        UPDATE document
+        SET md_path = #{mdPath}
+        WHERE pdf_id = #{pdfId}
+    </update>
+
+    <update id="markIndexed">
+        UPDATE document
+        SET status = 'READY', indexed_time = NOW()
+        WHERE pdf_id = #{pdfId}
+    </update>
+
+    <update id="updateMetadata">
+        UPDATE document
+        SET title = #{title},
+            authors = #{authors},
+            abstract_content = #{abstractContent},
+            keywords = #{keywords},
+            journal = #{journal},
+            publication_year = #{publicationYear},
+            metadata_source = #{metadataSource}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateMetadataManual">
+        UPDATE document
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="authors != null">authors = #{authors},</if>
+            <if test="abstractContent != null">abstract_content = #{abstractContent},</if>
+            <if test="keywords != null">keywords = #{keywords},</if>
+            <if test="journal != null">journal = #{journal},</if>
+            <if test="publicationYear != null">publication_year = #{publicationYear},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="metadataSource != null">metadata_source = #{metadataSource},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM document
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

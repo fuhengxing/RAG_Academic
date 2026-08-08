@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ai.ragadb.mapper.RagRetrievalLogMapper">
+
+    <insert id="insert" parameterType="com.ai.ragadb.domain.po.RagRetrievalLog">
+        INSERT INTO rag_retrieval_log (user_id, conversation_id, user_message_id, assistant_message_id,
+                                       question, search_query, mode, bm25_hits, vector_hits, rrf_hits,
+                                       rerank_scores_json, final_chunks_json, bm25_ms, vector_ms, rerank_ms, total_ms,
+                                       rrf_top1_score, cascade_skipped, ttft_ms, cache_hit)
+        VALUES (#{log.userId}, #{log.conversationId}, #{log.userMessageId}, #{log.assistantMessageId},
+                #{log.question}, #{log.searchQuery}, #{log.mode}, #{log.bm25Hits}, #{log.vectorHits}, #{log.rrfHits},
+                #{log.rerankScoresJson}, #{log.finalChunksJson}, #{log.bm25Ms}, #{log.vectorMs}, #{log.rerankMs},
+                #{log.totalMs}, #{log.rrfTop1Score}, #{log.cascadeSkipped}, #{log.ttftMs}, #{log.cacheHit})
+    </insert>
+
+</mapper>
