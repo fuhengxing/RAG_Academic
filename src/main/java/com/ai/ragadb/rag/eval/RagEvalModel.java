@@ -29,8 +29,9 @@ public final class RagEvalModel {
     public record Expected(List<String> keywords, List<Long> chunkIds) {
     }
 
-    /** 评测请求：configs 为空时默认跑一组当前配置 */
-    public record EvalRequest(List<ConfigOverride> configs, Boolean evaluateAnswer, String datasetName) {
+    /** 评测请求：configs 为空时默认跑一组当前配置；start/end 可切片跑（null 表示跑全部），用于长数据集分批评测 */
+    public record EvalRequest(List<ConfigOverride> configs, Boolean evaluateAnswer, String datasetName,
+                              Integer start, Integer end) {
     }
 
     /** 单组 A/B 配置覆盖（null 字段表示沿用当前配置） */

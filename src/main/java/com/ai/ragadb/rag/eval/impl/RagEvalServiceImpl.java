@@ -71,6 +71,7 @@ public class RagEvalServiceImpl implements RagEvalService {
     @Override
     public List<EvalReport> run(Long userId, EvalRequest request) {
         EvalDataset dataset = loadDataset(request.datasetName());
+        List<RagEvalModel.Case> cases = slice(request, dataset);
         boolean evaluateAnswer = request.evaluateAnswer() == null || request.evaluateAnswer();
         List<ConfigOverride> configs = request.configs() == null || request.configs().isEmpty()
                 ? List.of(new ConfigOverride("default", null, null, null, null, null, null, null))
@@ -78,20 +79,34 @@ public class RagEvalServiceImpl implements RagEvalService {
 
         List<EvalReport> reports = new ArrayList<>(configs.size());
         for (ConfigOverride config : configs) {
-            reports.add(runConfig(userId, dataset, config, evaluateAnswer));
+            reports.add(runConfig(userId, dataset, cases, config, evaluateAnswer));
         }
         return reports;
     }
 
-    private EvalReport runConfig(Long userId, EvalDataset dataset, ConfigOverride config, boolean evaluateAnswer) {
+    private List<RagEvalModel.Case> slice(EvalRequest request, EvalDataset dataset) {
+        List<RagEvalModel.Case> cases = dataset.cases();
+        if (request.start() == null && request.end() == null) {
+            return cases;
+        }
+        int start = request.start() == null ? 0 : Math.max(0, request.start());
+        int end = request.end() == null ? cases.size() : Math.min(cases.size(), request.end());
+        if (start >= end) {
+            throw new RuntimeException("评测切片无效: start=" + start + " end=" + end);
+        }
+        return cases.subList(start, end);
+    }
+
+    private EvalReport runConfig(Long userId, EvalDataset dataset, List<RagEvalModel.Case> datasetCases,
+                                 ConfigOverride config, boolean evaluateAnswer) {
         long started = System.nanoTime();
         String configKey = config.key() == null || config.key().isBlank() ? "default" : config.key();
         RagScope scope = resolveScope(userId, dataset);
         RagRetrievalParams params = buildParams(config);
 
         int recallK = properties.getEval().getRecallK();
-        List<CaseResult> details = new ArrayList<>(dataset.cases().size());
-        for (Case caseItem : dataset.cases()) {
+        List<CaseResult> details = new ArrayList<>(datasetCases.size());
+        for (Case caseItem : datasetCases) {
             details.add(runCase(userId, caseItem, scope, params, recallK, evaluateAnswer));
         }
 

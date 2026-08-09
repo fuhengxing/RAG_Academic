@@ -1,4 +1,4 @@
-# RAG_Academic_Literature_Database - 企业级 PDF 文献 RAG 知识库
+# RAG_Academic - 企业级 PDF 文献 RAG 知识库
 
 本项目是一套面向文献阅读场景的 RAG 知识库平台：上传 PDF 文献后，系统自动完成结构化解析、语义切块与向量索引，支持带引用溯源的流式问答——回答中的 `[n]` 标注可点击跳转到文献对应页码。
 
@@ -27,18 +27,6 @@
 - **检索质量评测**：golden 数据集跑 Recall@K / MRR / Precision@K，叠加 LLM-as-judge 的忠实度 / 相关性评分，支持配置 A/B 对比（如关闭重排、关闭双语），结果落库可追溯调参历史
 - **链路诊断**：每次问答的检索明细（改写前后查询、各路命中、重排分数、各阶段耗时、缓存命中等级）写入 `rag_retrieval_log`，配合 Prometheus 指标定位检索问题
 
-## 检索质量评测数据
-
-以下数据基于内置样例数据集（18 个问题，针对交通拥堵预测文献，`rag-eval/golden-set.json`），评测接口与数据集均可替换：
-
-| 配置 | Recall@6 | MRR | 说明 |
-|------|----------|-----|------|
-| 纯向量（改造前基线） | 0.722 | 0.551 | 单路检索，无改写 / BM25 / 重排 |
-| 双语混合检索（当前默认） | **0.944** | **0.747** | 双语改写 + BM25/向量双路 + RRF + 重排 |
-| 关闭双语改写 | 0.889 | 0.731 | 英文改写路对中文文献召回有增益 |
-| 级联短路开启 | 0.889 | 0.778 | 与全量重排零回退，17% 查询免重排，延迟 -11% |
-
-语义缓存端到端延迟（同一问题连问）：冷启动全链路约 16.6s → exact 命中约 147ms → semantic 命中约 1-4s。
 
 ## 架构
 
@@ -89,8 +77,6 @@ llama-server.exe -m <qwen3-reranker-gguf路径> --reranking --pooling rank \
   --host 127.0.0.1 --port 8081 --ctx-size 8192 --ubatch-size 2048 --alias qwen3-reranker
 ```
 
-> `--ubatch-size` 是物理 batch，默认 512 会导致输入超过 512 token 的请求返回 500，必须调大；`--ctx-size` 建议不超过 8192（llama-server 按 batch×ctx 预分配内存，16384+2048 会占用约 13GB）。
-
 ### 2. 初始化数据库
 
 ```bash
@@ -103,7 +89,7 @@ mysql -uroot -p < sql/init.sql
 |------|------|--------|
 | `DEEPSEEK_API_KEY` | 聊天模型 Key（DeepSeek 官方 API） | 无（必填） |
 | `OPENAI_API_KEY` | embedding Key（OpenAI 兼容代理） | 无（必填） |
-| `OPENAI_BASE_URL` | embedding 服务地址 | `https://xiaoai.plus` |
+| `OPENAI_BASE_URL` | embedding 服务地址 | 无（必填）|
 | `DB_URL` / `DB_USERNAME` / `DB_PASSWORD` | 数据库连接 | `localhost:3306/ragadb` / root / 123456 |
 | `JWT_SECRET` | JWT 签名密钥（至少 32 字节） | 开发默认值（生产必改） |
 
@@ -112,7 +98,7 @@ mysql -uroot -p < sql/init.sql
 ### 4. 启动后端
 
 ```bash
-cd RAG_Academic_Literature_Database
+cd RAG_Academic
 ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 ```
 

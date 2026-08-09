@@ -3,98 +3,1028 @@
   "scope": { "type": "DOCUMENT", "documentId": 16 },
   "cases": [
     {
-      "id": "q01",
-      "question": "隐马尔可夫模型如何用于交通拥堵时间预测？",
-      "expected": { "keywords": ["隐马尔可夫模型", "拥堵时间"] }
+      "id": "q001",
+      "question": "论文的标题是什么？",
+      "expected": { "keywords": ["隐马尔可夫模型的道路拥堵时间预测"] }
     },
     {
-      "id": "q02",
-      "question": "影响道路拥堵时间的主要因素有哪些？",
-      "expected": { "keywords": ["气温", "能见度"] }
+      "id": "q002",
+      "question": "论文的作者有哪些？",
+      "expected": { "keywords": ["张绪冰", "谢雨飞"] }
     },
     {
-      "id": "q03",
-      "question": "天气温度与车辆行程时间有什么关系？",
-      "expected": { "keywords": ["气温", "行程时间"] }
+      "id": "q003",
+      "question": "作者来自哪个学院的？",
+      "expected": { "keywords": ["电气与信息工程学院"] }
     },
     {
-      "id": "q04",
-      "question": "交通事故对拥堵时间有什么影响？",
-      "expected": { "keywords": ["交通事故", "正相关"] }
+      "id": "q004",
+      "question": "论文基于什么模型进行交通拥堵时间预测？",
+      "history": [
+        { "role": "user", "content": "什么是隐马尔可夫模型？" },
+        { "role": "assistant", "content": "隐马尔可夫模型（HMM）是一种统计模型，用来描述含有隐含未知参数的马尔可夫过程。" }
+      ],
+      "expected": { "keywords": ["隐马尔可夫模型", "拥堵时间预测"] }
     },
     {
-      "id": "q05",
-      "question": "哪些时间段最容易发生拥堵？",
-      "expected": { "keywords": ["早晚高峰"] }
+      "id": "q005",
+      "question": "本文针对已有道路拥堵时间数据进行什么处理？",
+      "expected": { "keywords": ["采集与建模"] }
     },
     {
-      "id": "q06",
-      "question": "隐马尔可夫链在预测和路线选择上有什么优势？",
-      "expected": { "keywords": ["最优路线", "隐马尔可夫链"] }
+      "id": "q006",
+      "question": "论文对哪种算法进行了改进？",
+      "expected": { "keywords": ["改进型韦尔奇算法", "拥堵时间预测"] }
     },
     {
-      "id": "q07",
-      "question": "隐马尔可夫模型的学习问题是什么？",
-      "expected": { "keywords": ["观测序列", "取得最大值"] }
+      "id": "q007",
+      "question": "改进算法在原算法基础上增加考虑了什么？",
+      "expected": { "keywords": ["前 n 时刻"] }
     },
     {
-      "id": "q08",
-      "question": "论文用哪些算法估计模型参数？",
+      "id": "q008",
+      "question": "改进后的算法叫什么名称？",
+      "expected": { "keywords": ["改进型韦尔奇算法"] }
+    },
+    {
+      "id": "q009",
+      "question": "它与真实数据相比误差不超过多少？",
+      "history": [
+        { "role": "user", "content": "论文的实验结果如何？" },
+        { "role": "assistant", "content": "论文使用真实道路拥堵数据对预测模型进行了实验验证。" }
+      ],
+      "expected": { "keywords": ["误差不超过3%"] }
+    },
+    {
+      "id": "q010",
+      "question": "论文最终能为市民提供什么路线建议？",
+      "expected": { "keywords": ["最优路径"] }
+    },
+    {
+      "id": "q011",
+      "question": "长时间的道路拥堵会加重什么污染？",
+      "expected": { "keywords": ["环境污染"] }
+    },
+    {
+      "id": "q012",
+      "question": "论文使用了哪些关键词？",
+      "expected": { "keywords": ["拥堵时间预测"] }
+    },
+    {
+      "id": "q013",
+      "question": "论文的英文标题是什么？",
+      "expected": { "keywords": ["Road Congestion Time Prediction Based on Hidden Markov Model"] }
+    },
+    {
+      "id": "q014",
+      "question": "英文摘要中论文的创新点是什么？",
+      "expected": { "keywords": ["improved Welch algorithm"] }
+    },
+    {
+      "id": "q015",
+      "question": "英文摘要中预测误差不超过多少？",
+      "expected": { "keywords": ["no more than 3%"] }
+    },
+    {
+      "id": "q016",
+      "question": "英文关键词包含什么？",
+      "expected": { "keywords": ["congestion time prediction"] }
+    },
+    {
+      "id": "q017",
+      "question": "作者所属英文单位名称是什么？",
+      "expected": { "keywords": ["Beijing University of Civil Engineering and Architecture"] }
+    },
+    {
+      "id": "q018",
+      "question": "我国一线城市机动车保有量每年增长约多少？",
+      "expected": { "keywords": ["17%"] }
+    },
+    {
+      "id": "q019",
+      "question": "北京道路上每年损失在拥堵中的时间约多少？",
+      "expected": { "keywords": ["25 小时"] }
+    },
+    {
+      "id": "q020",
+      "question": "道路拥堵会增加发生什么的概率？",
+      "expected": { "keywords": ["交通事故"] }
+    },
+    {
+      "id": "q021",
+      "question": "我国一线城市的机动车保有量近十年突破什么量级？",
+      "expected": { "keywords": ["七位数量级"] }
+    },
+    {
+      "id": "q022",
+      "question": "人们应怎样安排出行以减轻交通压力？",
+      "expected": { "keywords": ["合理安排出行"] }
+    },
+    {
+      "id": "q023",
+      "question": "文中提到了哪些用于交通预测的方法？",
+      "history": [
+        { "role": "user", "content": "这篇论文研究什么问题？" },
+        { "role": "assistant", "content": "论文研究城市道路拥堵时间的预测问题。" }
+      ],
+      "expected": { "keywords": ["贝叶斯预测", "卡尔曼滤波模型", "小波模型"] }
+    },
+    {
+      "id": "q024",
+      "question": "卡尔曼滤波预测模型属于什么模型？",
+      "expected": { "keywords": ["线性模型"] }
+    },
+    {
+      "id": "q025",
+      "question": "杨文忠等人将什么模型应用到道路交通中？",
+      "expected": { "keywords": ["时间序列预测模型"] }
+    },
+    {
+      "id": "q026",
+      "question": "韦凌翔等人在什么模型上研究了短时交通流预测？",
+      "expected": { "keywords": ["ARIMA模型"] }
+    },
+    {
+      "id": "q027",
+      "question": "基金项目编号是什么？",
+      "expected": { "keywords": ["61703028"] }
+    },
+    {
+      "id": "q028",
+      "question": "张绪冰的研究方向是什么？",
+      "expected": { "keywords": ["复杂系统建模与求解"] }
+    },
+    {
+      "id": "q029",
+      "question": "文章编号是什么？",
+      "expected": { "keywords": ["16-0312-07"] }
+    },
+    {
+      "id": "q030",
+      "question": "气温在15到20摄氏度时通行时间为多少？",
+      "expected": { "keywords": ["72.6"] }
+    },
+    {
+      "id": "q031",
+      "question": "气温在5到10摄氏度时通行时间是多少？",
+      "expected": { "keywords": ["38.3"] }
+    },
+    {
+      "id": "q032",
+      "question": "能见度在0到250米时通行时间是多少？",
+      "expected": { "keywords": ["116.3"] }
+    },
+    {
+      "id": "q033",
+      "question": "能见度在1750到2000米时通行时间是多少？",
+      "expected": { "keywords": ["35.6"] }
+    },
+    {
+      "id": "q034",
+      "question": "表2展示了能见度与什么的关系？",
+      "expected": { "keywords": ["能见度", "通行时间"] }
+    },
+    {
+      "id": "q035",
+      "question": "胡枫利用哪些模型的组合进行交通流预测？",
+      "expected": { "keywords": ["马尔可夫模型", "小波模型的组合"] }
+    },
+    {
+      "id": "q036",
+      "question": "文中指出这些方法的模型为哪种模型、预测准确度不够？",
+      "expected": { "keywords": ["线性模型"] }
+    },
+    {
+      "id": "q037",
+      "question": "文中指出这些方法未从什么角度对交通流进行预测？",
+      "expected": { "keywords": ["特性研究得不够深入"] }
+    },
+    {
+      "id": "q038",
+      "question": "它基于什么模型来解决拥堵问题？",
+      "history": [
+        { "role": "user", "content": "这篇论文研究什么？" },
+        { "role": "assistant", "content": "论文基于隐马尔可夫模型预测道路拥堵时间，并分析最优出行路线。" }
+      ],
+      "expected": { "keywords": ["隐马尔可夫模型", "拥堵时间预测"] }
+    },
+    {
+      "id": "q039",
+      "question": "隐马尔可夫链对于什么有着强大的能力？",
+      "expected": { "keywords": ["最优路线"] }
+    },
+    {
+      "id": "q040",
+      "question": "前 n 时刻数据用来改善什么？",
+      "expected": { "keywords": ["改善算法"] }
+    },
+    {
+      "id": "q041",
+      "question": "本文通过什么获取并分析道路实时拥堵时间？",
+      "expected": { "keywords": ["训练集"] }
+    },
+    {
+      "id": "q042",
+      "question": "影响道路交通拥堵的因素有哪些？",
+      "expected": { "keywords": ["气温", "能见度", "行驶高峰期"] }
+    },
+    {
+      "id": "q043",
+      "question": "交通拥堵的影响因素还包括什么？",
+      "expected": { "keywords": ["交通事故发生情况"] }
+    },
+    {
+      "id": "q044",
+      "question": "这些因素与车辆通行时间密切相关，数据来自什么平台？",
+      "expected": { "keywords": ["交通出行大数据开放云平台"] }
+    },
+    {
+      "id": "q045",
+      "question": "气温升高时车辆的行程时间呈什么趋势？",
+      "expected": { "keywords": ["正增长"] }
+    },
+    {
+      "id": "q046",
+      "question": "气温在35摄氏度以上时行程时间如何？",
+      "expected": { "keywords": ["增长明显"] }
+    },
+    {
+      "id": "q047",
+      "question": "能见度对于道路拥堵时间的影响呈什么关系？",
+      "expected": { "keywords": ["负相关"] }
+    },
+    {
+      "id": "q048",
+      "question": "能见度越低，拥堵时间怎样？",
+      "expected": { "keywords": ["越长"] }
+    },
+    {
+      "id": "q049",
+      "question": "交通事故对于道路拥堵时间的影响呈什么关系？",
+      "expected": { "keywords": ["正相关"] }
+    },
+    {
+      "id": "q050",
+      "question": "表1展示了天气温度与什么的关系？",
+      "expected": { "keywords": ["天气温度", "车辆行程时间"] }
+    },
+    {
+      "id": "q051",
+      "question": "交通事故数量为5到6时通行时间为多少？",
+      "expected": { "keywords": ["125.7"] }
+    },
+    {
+      "id": "q052",
+      "question": "时间段为16到20时通行时间为多少？",
+      "expected": { "keywords": ["123.4"] }
+    },
+    {
+      "id": "q053",
+      "question": "时间段为0到5时通行时间为多少？",
+      "expected": { "keywords": ["35.6"] }
+    },
+    {
+      "id": "q054",
+      "question": "这两个高峰时段分别是几点到几点？",
+      "history": [
+        { "role": "user", "content": "哪些时段车辆通行时间明显增加？" },
+        { "role": "assistant", "content": "早晚高峰时间段内车辆通行时间明显增加，道路拥堵时间长。" }
+      ],
+      "expected": { "keywords": ["7：00—9：00", "16：00—20：00"] }
+    },
+    {
+      "id": "q055",
+      "question": "本文选择以影响因素作为什么、拥堵时间作为什么？",
+      "expected": { "keywords": ["可观测变量", "拥堵时间作为隐"] }
+    },
+    {
+      "id": "q056",
+      "question": "第2节的节标题是什么？",
+      "expected": { "keywords": ["基于隐马尔可夫模型的道路拥堵时间预测模型"] }
+    },
+    {
+      "id": "q057",
+      "question": "一个标准的隐马尔可夫模型存在几个变量？",
+      "expected": { "keywords": ["5 个变量"] }
+    },
+    {
+      "id": "q058",
+      "question": "HMM中的S表示什么？",
+      "expected": { "keywords": ["隐含状态"] }
+    },
+    {
+      "id": "q059",
+      "question": "HMM中不能直接观察到的状态是什么？",
+      "expected": { "keywords": ["隐含状态"] }
+    },
+    {
+      "id": "q060",
+      "question": "HMM中π表示什么？",
+      "expected": { "keywords": ["初始状态概率矩阵"] }
+    },
+    {
+      "id": "q061",
+      "question": "HMM中A表示什么？",
+      "expected": { "keywords": ["隐含状态转移概率矩阵"] }
+    },
+    {
+      "id": "q062",
+      "question": "HMM中B是哪个矩阵？",
+      "expected": { "keywords": ["转移概率矩阵"] }
+    },
+    {
+      "id": "q063",
+      "question": "Aij表示什么概率？",
+      "expected": { "keywords": ["Aij = P(Sj|Si)"] }
+    },
+    {
+      "id": "q064",
+      "question": "Bij表示什么概率？",
+      "expected": { "keywords": ["Bij = P(Oi|Sj)"] }
+    },
+    {
+      "id": "q065",
+      "question": "隐马尔可夫模型是用来描述什么的统计模型？",
+      "expected": { "keywords": ["统计模型"] }
+    },
+    {
+      "id": "q066",
+      "question": "在模型中这些状态与隐状态存在什么关系？",
+      "expected": { "keywords": ["状态与隐状态存在"] }
+    },
+    {
+      "id": "q067",
+      "question": "参数不能直接计算而需要估计，这是什么问题？",
+      "expected": { "keywords": ["学习问题"] }
+    },
+    {
+      "id": "q068",
+      "question": "训练问题的核心是获得观测序列之后调整哪些参数？",
+      "expected": { "keywords": ["观测序列"] }
+    },
+    {
+      "id": "q069",
+      "question": "训练目标使哪个概率取得最大值？",
+      "expected": { "keywords": ["P(O|λ)"] }
+    },
+    {
+      "id": "q070",
+      "question": "这两个算法分别用于什么？",
+      "history": [
+        { "role": "user", "content": "隐马尔可夫模型的学习问题是什么？" },
+        { "role": "assistant", "content": "当参数不能直接计算时，需要通过训练调整模型参数使观测序列概率最大。" }
+      ],
       "expected": { "keywords": ["前向-后向算法", "韦尔奇算法"] }
     },
     {
-      "id": "q09",
-      "question": "为什么传统韦尔奇算法预测结果不稳定？",
-      "expected": { "keywords": ["忽高忽低", "前一时刻"] }
+      "id": "q071",
+      "question": "对于给出的观测序列，韦尔奇算法估计模型参数使什么概率最大？",
+      "expected": { "keywords": ["观测序列概率最大"] }
     },
     {
-      "id": "q10",
-      "question": "改进型韦尔奇算法是如何改进传统算法的？",
-      "expected": { "keywords": ["改进型韦尔奇算法", "前 n 个时刻"] }
+      "id": "q072",
+      "question": "韦尔奇算法定义二元函数γt(i,j)用于什么？",
+      "expected": { "keywords": ["γt(i,j)"] }
     },
     {
-      "id": "q11",
-      "question": "改进型韦尔奇算法的状态转移概率公式是什么？",
-      "expected": { "keywords": ["εxij"] }
+      "id": "q073",
+      "question": "本文根据什么分布设定隐状态范围？",
+      "expected": { "keywords": ["平均车速分布"] }
     },
     {
-      "id": "q12",
-      "question": "改进型韦尔奇算法的预测误差是多少？",
-      "expected": { "keywords": ["平均误差比率", "5%"] }
+      "id": "q074",
+      "question": "本文还将隐状态划分成什么样等级？",
+      "expected": { "keywords": ["表示隐状态"] }
     },
     {
-      "id": "q13",
-      "question": "实验如何验证预测效果？",
+      "id": "q075",
+      "question": "道路拥堵时间用什么作为训练数据集？",
+      "expected": { "keywords": ["训练数据集"] }
+    },
+    {
+      "id": "q076",
+      "question": "挑选未来道路拥堵情况作为什么来验证模型？",
+      "expected": { "keywords": ["测试集"] }
+    },
+    {
+      "id": "q077",
+      "question": "初始概率向量π被表示为多少？",
+      "expected": { "keywords": ["{1，0，0}"] }
+    },
+    {
+      "id": "q078",
+      "question": "本文设定了哪三种隐状态？",
+      "expected": { "keywords": ["Sa,Sb,Sc"] }
+    },
+    {
+      "id": "q079",
+      "question": "通过公式计算得到t时刻概率最大的什么？",
+      "expected": { "keywords": ["隐状态预测值"] }
+    },
+    {
+      "id": "q080",
+      "question": "最后预测出某时段出行的什么？",
+      "expected": { "keywords": ["最优路线"] }
+    },
+    {
+      "id": "q081",
+      "question": "传统韦尔奇算法只结合该时刻的什么进行分析？",
+      "expected": { "keywords": ["前一时刻"] }
+    },
+    {
+      "id": "q082",
+      "question": "传统算法预测的数据往往具有什么特点？",
+      "expected": { "keywords": ["忽高忽低"] }
+    },
+    {
+      "id": "q083",
+      "question": "改进型韦尔奇算法在传统原理基础上增加考虑什么？",
+      "expected": { "keywords": ["前 n 个时刻的状态情况"] }
+    },
+    {
+      "id": "q084",
+      "question": "改进型韦尔奇算法使用了什么初始定义？",
+      "expected": { "keywords": ["PI′= γxi(1)"] }
+    },
+    {
+      "id": "q085",
+      "question": "aij'的计算公式基于什么？",
+      "expected": { "keywords": ["aij'= ∑"] }
+    },
+    {
+      "id": "q086",
+      "question": "εxij(t)表示的是什么概率？",
+      "expected": { "keywords": ["it-n = Sx"] }
+    },
+    {
+      "id": "q087",
+      "question": "axij表示的是哪个概率？",
+      "expected": { "keywords": ["axij"] }
+    },
+    {
+      "id": "q088",
+      "question": "使用改进型韦尔奇算法进行了什么规模的实验？",
+      "expected": { "keywords": ["大量实验"] }
+    },
+    {
+      "id": "q089",
+      "question": "使用改进型韦尔奇算法得出的统计数据在哪个表中？",
+      "expected": { "keywords": ["使用改进型韦尔奇算法得出的统计数据"] }
+    },
+    {
+      "id": "q090",
+      "question": "改进型算法的实验分别增加什么？",
+      "expected": { "keywords": ["增加考虑的时刻值"] }
+    },
+    {
+      "id": "q091",
+      "question": "表格中准确率最高是多少？",
+      "expected": { "keywords": ["98.9"] }
+    },
+    {
+      "id": "q092",
+      "question": "表格中数据运算平均时间最长是多少秒？",
+      "expected": { "keywords": ["3.92"] }
+    },
+    {
+      "id": "q093",
+      "question": "表格中数据运算平均时间最短是多少秒？",
+      "expected": { "keywords": ["1.51"] }
+    },
+    {
+      "id": "q094",
+      "question": "表格将前n时刻值分成哪几组？",
+      "expected": { "keywords": ["1 ≤ n ≤ 3"] }
+    },
+    {
+      "id": "q095",
+      "question": "表格中准确率为93.2对应的分组是什么？",
+      "expected": { "keywords": ["93.2"] }
+    },
+    {
+      "id": "q096",
+      "question": "表格将总数据量分为哪些区间？",
+      "expected": { "keywords": ["100 ≤ c < 400"] }
+    },
+    {
+      "id": "q097",
+      "question": "随着实验样本数据增加预测结果正确率有什么变化？",
+      "expected": { "keywords": ["一定的提高"] }
+    },
+    {
+      "id": "q098",
+      "question": "数据量及考虑的时刻越多，模型复杂性怎么样？",
+      "expected": { "keywords": ["总数据量以及考虑的时刻越多"] }
+    },
+    {
+      "id": "q099",
+      "question": "使用改进型韦尔奇算法计算平均误差比率小于多少？",
+      "expected": { "keywords": ["平均误差比率"] }
+    },
+    {
+      "id": "q100",
+      "question": "考虑的时刻越多预测结果数据越贴近什么？",
+      "expected": { "keywords": ["真实的实际情况"] }
+    },
+    {
+      "id": "q101",
+      "question": "在保证数据合理性、准确性基础上要提高什么？",
+      "expected": { "keywords": ["实时性"] }
+    },
+    {
+      "id": "q102",
+      "question": "图1展示的流程是什么？",
+      "expected": { "keywords": ["拥堵时间预测流程图"] }
+    },
+    {
+      "id": "q103",
+      "question": "图1中训练预测模型不满足时要做什么？",
+      "expected": { "keywords": ["调整参数"] }
+    },
+    {
+      "id": "q104",
+      "question": "图1中提出的路径是什么？",
+      "expected": { "keywords": ["最优路径"] }
+    },
+    {
+      "id": "q105",
+      "question": "本文预测了几条路段的拥堵时间？",
+      "expected": { "keywords": ["预测三条路段"] }
+    },
+    {
+      "id": "q106",
+      "question": "本文选用哪个路段为核心路段？",
+      "expected": { "keywords": ["路段 1"] }
+    },
+    {
+      "id": "q107",
+      "question": "核心路段1全长多少千米？",
+      "expected": { "keywords": ["15.8 km"] }
+    },
+    {
+      "id": "q108",
+      "question": "北临的路段2全长多少千米？",
+      "expected": { "keywords": ["14.8 km"] }
+    },
+    {
+      "id": "q109",
+      "question": "南临的路段3全长多少千米？",
+      "expected": { "keywords": ["16.3 km"] }
+    },
+    {
+      "id": "q110",
+      "question": "该核心路段经过什么设施？",
+      "expected": { "keywords": ["交通枢纽"] }
+    },
+    {
+      "id": "q111",
+      "question": "数据采集使用什么检测器？",
+      "expected": { "keywords": ["交通微波雷达检测器"] }
+    },
+    {
+      "id": "q112",
+      "question": "RTMS的全称是什么？",
+      "expected": { "keywords": ["remote transportation microwave sensor"] }
+    },
+    {
+      "id": "q113",
+      "question": "RTMS在微波束发射方向上以多大为层面探测？",
+      "expected": { "keywords": ["2 m"] }
+    },
+    {
+      "id": "q114",
+      "question": "RTMS采用什么安装方式？",
+      "expected": { "keywords": ["安装在路旁"] }
+    },
+    {
+      "id": "q115",
+      "question": "RTMS设备安装在什么地方？",
+      "expected": { "keywords": ["路旁的路杆上"] }
+    },
+    {
+      "id": "q116",
+      "question": "RTMS测量什么区域内的车辆位置？",
+      "expected": { "keywords": ["微波投影区域"] }
+    },
+    {
+      "id": "q117",
+      "question": "每个路段采用几个RTMS检测交通情况？",
+      "expected": { "keywords": ["采用一个RTMS"] }
+    },
+    {
+      "id": "q118",
+      "question": "RTMS以多长时间为一个计数周期？",
+      "expected": { "keywords": ["30 s"] }
+    },
+    {
+      "id": "q119",
+      "question": "表6将道路拥堵时间段分为哪三个等级？",
+      "expected": { "keywords": ["划分为三个等级"] }
+    },
+    {
+      "id": "q120",
+      "question": "表6中隐状态Sa对应的拥堵时间是什么？",
+      "expected": { "keywords": ["T < 20"] }
+    },
+    {
+      "id": "q121",
+      "question": "表6中隐状态Sb对应的拥堵时间范围是什么？",
+      "expected": { "keywords": ["20 ≤ T < 40"] }
+    },
+    {
+      "id": "q122",
+      "question": "道路流的三个基本参数是什么？",
+      "expected": { "keywords": ["交通流量", "密度", "平均速度为 V"] }
+    },
+    {
+      "id": "q123",
+      "question": "设交通量用什么符号表示？",
+      "expected": { "keywords": ["Q"] }
+    },
+    {
+      "id": "q124",
+      "question": "通过该路段平均时间周期用什么符号表示？",
+      "expected": { "keywords": ["T3"] }
+    },
+    {
+      "id": "q125",
+      "question": "车辆驶入路段时间用什么符号表示？",
+      "expected": { "keywords": ["T1"] }
+    },
+    {
+      "id": "q126",
+      "question": "训练数据集使用哪个月共多少天的数据？",
+      "expected": { "keywords": ["2020年 8月"] }
+    },
+    {
+      "id": "q127",
+      "question": "测试集使用哪个月的数据来验证模型？",
+      "expected": { "keywords": ["9月"] }
+    },
+    {
+      "id": "q128",
+      "question": "RTMS在24小时内采集的数据分为几个时段？",
+      "expected": { "keywords": ["4个时段"] }
+    },
+    {
+      "id": "q129",
+      "question": "数据时段之一是几点到几点？",
+      "expected": { "keywords": ["07：00—10：00"] }
+    },
+    {
+      "id": "q130",
+      "question": "训练集平均数据展示在哪个表？",
+      "expected": { "keywords": ["表 7"] }
+    },
+    {
+      "id": "q131",
+      "question": "三条路段在训练集时段的道路拥堵时间变化在哪里体现？",
+      "expected": { "keywords": ["道路拥堵时间变化"] }
+    },
+    {
+      "id": "q132",
+      "question": "表7展示的是什么数据？",
+      "expected": { "keywords": ["三条路段训练集平均数据"] }
+    },
+    {
+      "id": "q133",
+      "question": "表7中V1在07：00—10：00时段的值是多少？",
+      "expected": { "keywords": ["20.26"] }
+    },
+    {
+      "id": "q134",
+      "question": "表7中T3(3)在16：00—20：00时段的值是多少？",
+      "expected": { "keywords": ["1.03"] }
+    },
+    {
+      "id": "q135",
+      "question": "本文预测同年几月的道路拥堵情况？",
+      "expected": { "keywords": ["9月"] }
+    },
+    {
+      "id": "q136",
+      "question": "实验中适当增加和减少样本的什么来对比准确率？",
       "expected": { "keywords": ["取样周期"] }
     },
     {
-      "id": "q14",
-      "question": "不同实验周期的预测准确率有什么规律？",
-      "expected": { "keywords": ["实验周期", "准确率"] }
+      "id": "q137",
+      "question": "本文用哪些算法与隐马尔可夫模型算法比较？",
+      "expected": { "keywords": ["马尔可夫模型", "ARIMA"] }
     },
     {
-      "id": "q15",
-      "question": "它的原理是什么？",
-      "history": [
-        { "role": "user", "content": "隐马尔可夫模型如何用于交通拥堵时间预测？" },
-        { "role": "assistant", "content": "根据检索内容，本文建立隐马尔可夫模型对道路拥堵时间进行预测，并分析最优出行路线。" }
-      ],
-      "expected": { "keywords": ["观测序列", "取得最大值"] }
+      "id": "q138",
+      "question": "计算预测准确的数据与所有数据之比得出韦尔奇算法的准确率是多少？",
+      "expected": { "keywords": ["89.6%"] }
     },
     {
-      "id": "q16",
-      "question": "表4 展示了哪些时段的行程时间关系？",
-      "expected": { "keywords": ["表 4"] }
+      "id": "q139",
+      "question": "改进型韦尔奇算法选取考虑当前时刻之前n等于多少？",
+      "expected": { "keywords": ["n = 5"] }
     },
     {
-      "id": "q17",
-      "question": "本文用什么模型解决拥堵时间预测问题？",
-      "expected": { "keywords": ["隐马尔可夫模型", "道路拥堵时间"] }
+      "id": "q140",
+      "question": "改进型韦尔奇算法的预测准确率是多少？",
+      "expected": { "keywords": ["97.5%"] }
     },
     {
-      "id": "q18",
-      "question": "高峰期样本量不足对模型训练有什么影响？",
-      "expected": { "keywords": ["高峰期样本量"] }
+      "id": "q141",
+      "question": "改进型算法的准确率比韦尔奇算法提高了多少？",
+      "expected": { "keywords": ["7.9个"] }
+    },
+    {
+      "id": "q142",
+      "question": "图3中纵坐标表示什么？",
+      "expected": { "keywords": ["车辆平均拥堵时间"] }
+    },
+    {
+      "id": "q143",
+      "question": "图3中预测圆点越靠近折线拐点说明什么？",
+      "expected": { "keywords": ["预测结果越准确"] }
+    },
+    {
+      "id": "q144",
+      "question": "图4使用了什么算法计算拥堵时间？",
+      "expected": { "keywords": ["improved Welch algorithm"] }
+    },
+    {
+      "id": "q145",
+      "question": "马尔可夫模型和小波模型组合算法的预测准确率是多少？",
+      "expected": { "keywords": ["81.8%"] }
+    },
+    {
+      "id": "q146",
+      "question": "ARIMA模型算法的预测准确率是多少？",
+      "expected": { "keywords": ["82.9%"] }
+    },
+    {
+      "id": "q147",
+      "question": "表8展示经典算法计算的什么结果？",
+      "expected": { "keywords": ["经典算法计算的路段拥堵时间结果"] }
+    },
+    {
+      "id": "q148",
+      "question": "马尔可夫和小波组合算法预测哪个隐状态准确率最高？",
+      "expected": { "keywords": ["隐状态 Sb"] }
+    },
+    {
+      "id": "q149",
+      "question": "ARIMA模型算法预测哪个隐状态准确率最高？",
+      "expected": { "keywords": ["隐状态 Sa"] }
+    },
+    {
+      "id": "q150",
+      "question": "更改实验时间周期分别选取了哪些天？",
+      "expected": { "keywords": ["3 天", "7 天"] }
+    },
+    {
+      "id": "q151",
+      "question": "取样周期还选取了哪些天？",
+      "expected": { "keywords": ["90 天", "120 天"] }
+    },
+    {
+      "id": "q152",
+      "question": "图5的纵坐标是什么？",
+      "expected": { "keywords": ["准确率"] }
+    },
+    {
+      "id": "q153",
+      "question": "随着实验周期的不断增加各算法预测准确率如何？",
+      "expected": { "keywords": ["略有降低"] }
+    },
+    {
+      "id": "q154",
+      "question": "改进型韦尔奇算法实验周期内预测准确率最高是多少？",
+      "expected": { "keywords": ["98.0%"] }
+    },
+    {
+      "id": "q155",
+      "question": "实验周期内改进型算法预测准确率趋于什么状态？",
+      "expected": { "keywords": ["逐渐趋于平稳"] }
+    },
+    {
+      "id": "q156",
+      "question": "经典算法最高与最低预测准确率相差多少个百分点？",
+      "expected": { "keywords": ["5.5个"] }
+    },
+    {
+      "id": "q157",
+      "question": "经典算法预测误差率提高的原因是什么？",
+      "expected": { "keywords": ["起伏较大"] }
+    },
+    {
+      "id": "q158",
+      "question": "改进型韦尔奇算法增加考虑什么使预测数据较分散？",
+      "expected": { "keywords": ["前一时刻状态"] }
+    },
+    {
+      "id": "q159",
+      "question": "少部分预测结果与实际不符的偏差数据处于什么位置？",
+      "expected": { "keywords": ["偏差数据", "高峰时段"] }
+    },
+    {
+      "id": "q160",
+      "question": "高峰期样本量较其他等级少导致什么？",
+      "expected": { "keywords": ["模型参数"] }
+    },
+    {
+      "id": "q161",
+      "question": "由于哪些因素的不确定性导致预测结果有偏差？",
+      "expected": { "keywords": ["影响因素的不确定性"] }
+    },
+    {
+      "id": "q162",
+      "question": "07：00—10：00与16：00—20：00早晚高峰时段哪个路段平均拥堵时间最短？",
+      "expected": { "keywords": ["路段2"] }
+    },
+    {
+      "id": "q163",
+      "question": "10：00—16：00时段哪个路段平均拥堵时间最短？",
+      "expected": { "keywords": ["路段1"] }
+    },
+    {
+      "id": "q164",
+      "question": "20：00—07：00时段哪个路段平均拥堵时间最短？",
+      "expected": { "keywords": ["路段 3"] }
+    },
+    {
+      "id": "q165",
+      "question": "通过计算可得出某时段拥堵时间最少的什么？",
+      "expected": { "keywords": ["最优路段"] }
+    },
+    {
+      "id": "q166",
+      "question": "本文建立什么模型对道路拥堵时间进行预测？",
+      "expected": { "keywords": ["隐马尔可夫模型", "道路拥堵时间预测"] }
+    },
+    {
+      "id": "q167",
+      "question": "本文完成对哪几条道路拥堵时间的预测？",
+      "expected": { "keywords": ["三条道路"] }
+    },
+    {
+      "id": "q168",
+      "question": "本文还完成了对什么的选择？",
+      "expected": { "keywords": ["最优路径"] }
+    },
+    {
+      "id": "q169",
+      "question": "本文模型预测结果与以往算法相比怎么样？",
+      "expected": { "keywords": ["可以进行有效预测"] }
+    },
+    {
+      "id": "q170",
+      "question": "本文模型存在的不足之一是实验样本量如何？",
+      "expected": { "keywords": ["样本量较少"] }
+    },
+    {
+      "id": "q171",
+      "question": "改进型韦尔奇算法计算量怎么样？",
+      "expected": { "keywords": ["计算量庞大"] }
+    },
+    {
+      "id": "q172",
+      "question": "以后工作需要研究的内容包括什么？",
+      "expected": { "keywords": ["提高计算效率"] }
+    },
+    {
+      "id": "q173",
+      "question": "参考文献[1]研究的是什么方法？",
+      "expected": { "keywords": ["改进贝叶斯算法"] }
+    },
+    {
+      "id": "q174",
+      "question": "参考文献[2]基于什么滤波器进行预测？",
+      "expected": { "keywords": ["卡尔曼滤波"] }
+    },
+    {
+      "id": "q175",
+      "question": "参考文献[3]基于什么关系的预测模型？",
+      "expected": { "keywords": ["时间序列关系"] }
+    },
+    {
+      "id": "q176",
+      "question": "文献[5]发表在什么期刊？",
+      "expected": { "keywords": ["浙江工业大学学报"] }
+    },
+    {
+      "id": "q177",
+      "question": "文献[6]基于什么和ARIMA进行短时流量预测？",
+      "expected": { "keywords": ["RVM"] }
+    },
+    {
+      "id": "q178",
+      "question": "参考文献[9]基于什么模型进行短时交通流预测？",
+      "expected": { "keywords": ["马尔可夫模型", "短时交通流"] }
+    },
+    {
+      "id": "q179",
+      "question": "参考文献[10]的作者是谁？",
+      "expected": { "keywords": ["赵庶旭"] }
+    },
+    {
+      "id": "q180",
+      "question": "文献[11]将HMM和什么算法用于原油价格预测？",
+      "expected": { "keywords": ["forwardbackward"] }
+    },
+    {
+      "id": "q181",
+      "question": "文献[12]研究的是什么算法？",
+      "expected": { "keywords": ["Baum-Welch"] }
+    },
+    {
+      "id": "q182",
+      "question": "文献[14]基于RTMS的什么系统设计？",
+      "expected": { "keywords": ["高速公路事件检测"] }
+    },
+    {
+      "id": "q183",
+      "question": "文献[15]研究的是什么问题？",
+      "expected": { "keywords": ["高速公路隧道拥堵"] }
+    },
+    {
+      "id": "q184",
+      "question": "参考文献[4]的作者缩写是什么？",
+      "expected": { "keywords": ["PATRA A K"] }
+    },
+    {
+      "id": "q185",
+      "question": "斯坦ECK D等人研究的算法带有什么约束？",
+      "expected": { "keywords": ["limiting distribution constraints"] }
+    },
+    {
+      "id": "q186",
+      "question": "气温在25到30摄氏度时通行时间是多少？",
+      "expected": { "keywords": ["87.2"] }
+    },
+    {
+      "id": "q187",
+      "question": "能见度在750到1000米时通行时间是多少？",
+      "expected": { "keywords": ["86.9"] }
+    },
+    {
+      "id": "q188",
+      "question": "交通事故数量在3到4时通行时间为多少？",
+      "expected": { "keywords": ["76.3"] }
+    },
+    {
+      "id": "q189",
+      "question": "表1的英文标题是什么？",
+      "expected": { "keywords": ["Relationship between weather temperature and vehicle travel time"] }
+    },
+    {
+      "id": "q190",
+      "question": "表2的英文标题是什么？",
+      "expected": { "keywords": ["Relationship between visibility and vehicle travel time"] }
+    },
+    {
+      "id": "q191",
+      "question": "隐马尔可夫模型用来描述含有隐含未知参数的什么过程？",
+      "expected": { "keywords": ["含有隐含未知参数"] }
+    },
+    {
+      "id": "q192",
+      "question": "前向-后向算法率先估计什么的参数？",
+      "expected": { "keywords": ["隐马氏模型的参数"] }
+    },
+    {
+      "id": "q193",
+      "question": "改进后的韦尔奇算法能使模型产生怎样的数据？",
+      "expected": { "keywords": ["产生更加精确"] }
+    },
+    {
+      "id": "q194",
+      "question": "RTMS是用于观测什么的在线式装置？",
+      "expected": { "keywords": ["道路实时状况"] }
+    },
+    {
+      "id": "q195",
+      "question": "平均车速在道路交通研究当中占据什么地位？",
+      "expected": { "keywords": ["重要地位"] }
+    },
+    {
+      "id": "q196",
+      "question": "记录车道内某一集中区域内哪些数据？",
+      "expected": { "keywords": ["集中区域内车辆数量"] }
+    },
+    {
+      "id": "q197",
+      "question": "图3中三条折线分别表示什么？",
+      "expected": { "keywords": ["实际拥堵时间"] }
+    },
+    {
+      "id": "q198",
+      "question": "表8中隐状态Sb的准确率是多少？",
+      "expected": { "keywords": ["88.8"] }
+    },
+    {
+      "id": "q199",
+      "question": "前向-后向算法通过已有数据重新评估参数并减少什么？",
+      "expected": { "keywords": ["重新修订这些模型参数"] }
+    },
+    {
+      "id": "q200",
+      "question": "韦尔奇算法是为了解决什么问题的算法？",
+      "expected": { "keywords": ["参数估计"] }
     }
   ]
 }
